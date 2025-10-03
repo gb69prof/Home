@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Il mio sito personale</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f9f9f9;
+      color: #333;
+      line-height: 1.6;
+    }
+    header {
+      background: #2c3e50;
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+    }
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    section {
+      padding: 30px;
+      max-width: 900px;
+      margin: auto;
+    }
+    footer {
+      background: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Benvenuto nel mio sito!</h1>
+    <nav>
+      <a href="#about">Chi sono</a>
+      <a href="#projects">Progetti</a>
+      <a href="#contact">Contatti</a>
+    </nav>
+  </header>
+
+  <section id="about">
+    <h2>Chi sono</h2>
+    <p>Mi chiamo [Il tuo nome]. Questo è il mio spazio personale sul web: qui condivido idee, lavori e progetti.</p>
+  </section>
+
+  <section id="projects">
+    <h2>I miei progetti</h2>
+    <ul>
+      <li>Progetto 1: descrizione breve</li>
+      <li>Progetto 2: descrizione breve</li>
+      <li>Progetto 3: descrizione breve</li>
+    </ul>
+  </section>
+
+  <section id="contact">
+    <h2>Contatti</h2>
+    <p>Puoi scrivermi a: <a href="mailto:tuoindirizzo@email.com">tuoindirizzo@email.com</a></p>
+  </section>
+
+  <footer>
+    <p>© 2025 - Il mio sito personale</p>
+  </footer>
+
+</body>
+</html>
