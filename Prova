@@ -1,79 +1,206 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Il mio sito personale</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Prova GitHub Pages · Home</title>
+  <meta name="description" content="Sito di prova per capire come funziona GitHub Pages: obiettivi, passi, demo e prossimi sviluppi." />
   <style>
+    :root {
+      --bg: #0f172a;           /* slate-900 */
+      --card: #111827;         /* gray-900 */
+      --muted: #94a3b8;        /* slate-400 */
+      --text: #e5e7eb;         /* gray-200 */
+      --accent: #22d3ee;       /* cyan-400 */
+      --accent-2: #a78bfa;     /* violet-400 */
+      --ring: rgba(34, 211, 238, 0.35);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+      --maxw: 1080px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
     body {
-      font-family: Arial, sans-serif;
       margin: 0;
-      background: #f9f9f9;
-      color: #333;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 600px at 20% -10%, rgba(167,139,250,.20), transparent 60%),
+                  radial-gradient(1000px 500px at 100% 10%, rgba(34,211,238,.18), transparent 50%),
+                  var(--bg);
+      color: var(--text);
       line-height: 1.6;
     }
-    header {
-      background: #2c3e50;
-      color: white;
-      padding: 20px 0;
-      text-align: center;
+
+    /* NAV */
+    .nav {
+      max-width: var(--maxw);
+      margin: 0 auto; padding: 18px 20px; display: flex; align-items: center; justify-content: space-between;
     }
-    nav a {
-      color: white;
-      margin: 0 15px;
-      text-decoration: none;
-      font-weight: bold;
+    .brand { display: inline-flex; gap: 10px; align-items: center; font-weight: 800; letter-spacing: .4px; }
+    .brand .logo { width: 28px; height: 28px; display: grid; place-items: center; background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-radius: 9px; box-shadow: var(--shadow); }
+    .brand span { opacity: .95; }
+    .nav a { color: var(--text); text-decoration: none; opacity: .9; margin-left: 18px; font-weight: 600; }
+    .nav a:hover { opacity: 1; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 5px; }
+
+    /* HERO */
+    .hero { max-width: var(--maxw); margin: 40px auto 0; padding: 40px 20px 20px; display: grid; gap: 22px; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(34,211,238,.12); color: var(--accent); font-weight: 700; width: fit-content; border: 1px solid rgba(34,211,238,.35); }
+    h1 { font-size: clamp(2rem, 4.2vw, 3.4rem); line-height: 1.1; margin: 0; letter-spacing: .3px; }
+    .lead { font-size: clamp(1rem, 1.6vw, 1.2rem); color: var(--muted); max-width: 60ch; }
+
+    .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      appearance: none; border: 0; cursor: pointer; font-weight: 800; letter-spacing: .3px;
+      padding: 12px 18px; border-radius: 12px; transition: transform .06s ease, box-shadow .2s ease, background .2s ease; 
+      box-shadow: var(--shadow);
     }
-    nav a:hover {
-      text-decoration: underline;
+    .btn:active { transform: translateY(1px) scale(.99); }
+    .btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #001018; }
+    .btn.ghost { background: rgba(255,255,255,.07); color: var(--text); border: 1px solid rgba(255,255,255,.12); }
+
+    /* CARDS */
+    .grid { max-width: var(--maxw); margin: 30px auto; padding: 10px 20px 40px; display: grid; gap: 18px; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01));
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: var(--radius);
+      padding: 18px 18px 20px; backdrop-filter: blur(6px);
+      box-shadow: var(--shadow);
     }
-    section {
-      padding: 30px;
-      max-width: 900px;
-      margin: auto;
-    }
-    footer {
-      background: #2c3e50;
-      color: white;
-      text-align: center;
-      padding: 10px;
-      margin-top: 30px;
+    .card h3 { margin: 6px 0 8px; font-size: 1.15rem; }
+    .card p { color: var(--muted); margin: 0; }
+
+    /* TIMELINE */
+    .section { max-width: var(--maxw); margin: 24px auto; padding: 0 20px; }
+    .section h2 { margin: 10px 0 8px; }
+    .timeline { position: relative; margin: 24px 0 10px; padding-left: 24px; }
+    .timeline::before { content: ""; position: absolute; left: 9px; top: 0; bottom: 0; width: 2px; background: linear-gradient(var(--accent), transparent); opacity: .6; }
+    .step { position: relative; margin: 14px 0; }
+    .step::before { content: ""; position: absolute; left: -2px; top: 2px; width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 0 0 3px var(--ring); }
+    .step strong { display: block; }
+    .step small { color: var(--muted); }
+
+    /* FOOTER */
+    footer { margin-top: 40px; padding: 24px 20px 60px; border-top: 1px solid rgba(255,255,255,.08); background: radial-gradient(900px 300px at 0% 0%, rgba(34,211,238,.08), transparent), rgba(255,255,255,.02); }
+    .foot { max-width: var(--maxw); margin: 0 auto; display: grid; gap: 14px; }
+    .fine { color: var(--muted); font-size: .95rem; }
+
+    /* SMALL DECOR */
+    .sparkle { display:inline-block; transform: translateY(2px); filter: drop-shadow(0 2px 8px rgba(34,211,238,.6)); }
+    .kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); padding: 2px 6px; border-radius: 8px; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .float { animation: float 6s ease-in-out infinite; }
+      @keyframes float { 0%{transform: translateY(0)} 50%{transform: translateY(-6px)} 100%{transform: translateY(0)} }
     }
   </style>
 </head>
 <body>
-
-  <header>
-    <h1>Benvenuto nel mio sito!</h1>
+  <header class="nav">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2l2.8 6.2L22 9.3l-5 4.6 1.2 6.8L12 17.6 5.8 20.7 7 13.9 2 9.3l7.2-1.1L12 2z" fill="white"/>
+        </svg>
+      </div>
+      <span>Prova · GitHub Pages</span>
+    </div>
     <nav>
-      <a href="#about">Chi sono</a>
-      <a href="#projects">Progetti</a>
-      <a href="#contact">Contatti</a>
+      <a href="#come-funziona">Come funziona</a>
+      <a href="#demo">Demo</a>
+      <a href="#prossimi-passi">Prossimi passi</a>
     </nav>
   </header>
 
-  <section id="about">
-    <h2>Chi sono</h2>
-    <p>Mi chiamo [Il tuo nome]. Questo è il mio spazio personale sul web: qui condivido idee, lavori e progetti.</p>
-  </section>
+  <main>
+    <section class="hero">
+      <span class="badge float">⚡️ Sito di prova · zero dipendenze</span>
+      <h1>Un sito statico, bello e leggero <span class="sparkle">✦</span><br/> ospitato gratis con <span class="kbd">GitHub Pages</span></h1>
+      <p class="lead">Questa home serve a testare il flusso completo: creare un repository, aggiungere un <code>index.html</code>, attivare Pages e pubblicare. Design minimale, accessibile, senza framework esterni.</p>
+      <div class="cta">
+        <a class="btn primary" href="#come-funziona">Vedi i passi</a>
+        <a class="btn ghost" href="#demo">Guarda la demo</a>
+      </div>
+    </section>
 
-  <section id="projects">
-    <h2>I miei progetti</h2>
-    <ul>
-      <li>Progetto 1: descrizione breve</li>
-      <li>Progetto 2: descrizione breve</li>
-      <li>Progetto 3: descrizione breve</li>
-    </ul>
-  </section>
+    <section id="demo" class="grid" aria-label="Sezione demo e motivazioni">
+      <article class="card">
+        <h3>Perché GitHub Pages</h3>
+        <p>Hosting gratuito, nessuna pubblicità, versionamento integrato, dominio del tipo <code>nomeutente.github.io</code> e possibilità di collegare un dominio personale.</p>
+      </article>
+      <article class="card">
+        <h3>Zero complicazioni</h3>
+        <p>Un singolo file HTML può bastare. Se vuoi, in futuro puoi aggiungere Jekyll/Hugo o passare a componenti più evoluti.</p>
+      </article>
+      <article class="card">
+        <h3>Design responsivo</h3>
+        <p>Layout fluido ottimizzato per telefono, tablet e desktop. Nessuna libreria esterna, solo HTML+CSS.</p>
+      </article>
+      <article class="card">
+        <h3>Pronto da clonare</h3>
+        <p>Duplica questo file come <code>index.html</code> nel tuo repo <code>nomeutente.github.io</code> e la pubblicazione è immediata dopo l’attivazione.</p>
+      </article>
+    </section>
 
-  <section id="contact">
-    <h2>Contatti</h2>
-    <p>Puoi scrivermi a: <a href="mailto:tuoindirizzo@email.com">tuoindirizzo@email.com</a></p>
-  </section>
+    <section id="come-funziona" class="section" aria-label="Come funziona">
+      <h2>Come funziona, in 5 mosse</h2>
+      <ol class="timeline">
+        <li class="step">
+          <strong>1. Crea l’account GitHub</strong>
+          <small>Registrati e scegli l’username che userai anche nell’URL del sito.</small>
+        </li>
+        <li class="step">
+          <strong>2. Crea il repository <code>username.github.io</code></strong>
+          <small>Impostalo come pubblico, branch principale <em>main</em>.</small>
+        </li>
+        <li class="step">
+          <strong>3. Aggiungi questo file come <code>index.html</code></strong>
+          <small>Menu <em>Add file → Create new file</em>, incolla, poi <em>Commit</em>.</small>
+        </li>
+        <li class="step">
+          <strong>4. Attiva GitHub Pages</strong>
+          <small><em>Settings → Pages</em>, seleziona il branch <em>main</em> e salva.</small>
+        </li>
+        <li class="step">
+          <strong>5. Visita <code>https://username.github.io</code></strong>
+          <small>Dopo pochi minuti il sito è online. Aggiorna con nuovi commit quando vuoi.</small>
+        </li>
+      </ol>
+    </section>
+
+    <section id="prossimi-passi" class="section" aria-label="Prossimi passi">
+      <h2>Prossimi passi</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Personalizza colori e tipografia</h3>
+          <p>Modifica le variabili CSS in <code>:root</code> per cambiare palette, raggi e ombre in un attimo.</p>
+        </article>
+        <article class="card">
+          <h3>Aggiungi pagine</h3>
+          <p>Crea <code>about.html</code>, <code>progetti.html</code> e collega dal menu. Mantieni lo stesso stile per coerenza.</p>
+        </article>
+        <article class="card">
+          <h3>Blog statico</h3>
+          <p>Integra un generatore (Jekyll) per articoli, tag e feed RSS rimanendo su Pages.</p>
+        </article>
+        <article class="card">
+          <h3>Dominio personalizzato</h3>
+          <p>Configura un record DNS CNAME e collega <code>tuodominio.it</code> dalle impostazioni Pages.</p>
+        </article>
+      </div>
+    </section>
+  </main>
 
   <footer>
-    <p>© 2025 - Il mio sito personale</p>
+    <div class="foot">
+      <div class="fine">© <span id="anno"></span> · Demo “Prova GitHub Pages”. Questo sito è un esperimento didattico per comprendere pubblicazione e aggiornamenti con commit.</div>
+      <div class="fine">Codice: HTML + CSS puri · Accessibile, responsivo, leggero.</div>
+    </div>
   </footer>
 
+  <script>
+    // Aggiorna anno nel footer
+    document.getElementById('anno').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
